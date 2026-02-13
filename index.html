@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCON - Automated Reconnaissance Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🔍</span>
+                <h1>AutoCON</h1>
+            </div>
+            <div class="header-info">
+                <span class="badge">v1.0.0</span>
+                <span class="author">Created by caleb Drawhorn</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section glass-panel">
+                <h2>🎯 Target Configuration</h2>
+                <div class="input-group">
+                    <label for="target-url">Target URL / Domain</label>
+                    <input type="text" id="target-url" placeholder="https://example.com" autocomplete="off">
+                </div>
+                <div class="options-grid">
+                    <label class="option-item">
+                        <input type="checkbox" id="opt-os-detection" checked>
+                        <span class="checkmark"></span>
+                        <span>OS Detection</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="checkbox" id="opt-port-scan" checked>
+                        <span class="checkmark"></span>
+                        <span>Port Scan</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="checkbox" id="opt-file-detection" checked>
+                        <span class="checkmark"></span>
+                        <span>Exposed Files</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="checkbox" id="opt-vuln-scan" checked>
+                        <span class="checkmark"></span>
+                        <span>Vulnerability Scan</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="checkbox" id="opt-header-analysis" checked>
+                        <span class="checkmark"></span>
+                        <span>Header Analysis</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="checkbox" id="opt-subdomain" checked>
+                        <span class="checkmark"></span>
+                        <span>Subdomain Discovery</span>
+                    </label>
+                </div>
+                <button id="start-scan" class="scan-button">
+                    <span class="button-icon">🚀</span>
+                    Start Reconnaissance
+                </button>
+            </section>
+
+            <!-- Status Bar -->
+            <div class="status-bar glass-panel">
+                <div class="status-item">
+                    <span class="status-label">Status:</span>
+                    <span id="scan-status" class="status-value idle">Idle</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Progress:</span>
+                    <div class="progress-container">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+                    <span id="progress-text" class="progress-text">0%</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Vulnerabilities:</span>
+                    <span id="vuln-count" class="vuln-count">0</span>
+                </div>
+            </div>
+
+            <!-- Results Grid -->
+            <div class="results-grid">
+                <!-- OS & Server Info -->
+                <section class="result-panel glass-panel os-panel">
+                    <h3>🖥️ OS & Server Information</h3>
+                    <div id="os-info" class="info-content">
+                        <div class="info-placeholder">Waiting for target...</div>
+                    </div>
+                </section>
+
+                <!-- Technology Stack -->
+                <section class="result-panel glass-panel tech-panel">
+                    <h3>⚡ Technology Stack</h3>
+                    <div id="tech-stack" class="info-content">
+                        <div class="info-placeholder">Waiting for scan...</div>
+                    </div>
+                </section>
+
+                <!-- Open Ports -->
+                <section class="result-panel glass-panel ports-panel">
+                    <h3>🚪 Open Ports</h3>
+                    <div id="open-ports" class="info-content">
+                        <div class="info-placeholder">Waiting for scan...</div>
+                    </div>
+                </section>
+
+                <!-- Exposed Files -->
+                <section class="result-panel glass-panel files-panel">
+                    <h3>📁 Exposed Files</h3>
+                    <div id="exposed-files" class="info-content">
+                        <div class="info-placeholder">Waiting for scan...</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Live Vulnerability Feed -->
+            <section class="vuln-feed-section glass-panel">
+                <h3>⚠️ Live Vulnerability Feed</h3>
+                <div id="vuln-feed" class="vuln-feed">
+                    <div class="vuln-placeholder">
+                        <span class="placeholder-icon">🔔</span>
+                        <p>Vulnerabilities will appear here in real-time as they are discovered</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Findings -->
+            <section class="findings-section glass-panel">
+                <h3>📋 Detailed Findings</h3>
+                <div id="findings-container" class="findings-container">
+                    <div class="findings-placeholder">
+                        <p>Start a scan to see detailed findings</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>⚠️ <strong>WARNING:</strong> This tool is for AUTHORIZED SECURITY TESTING ONLY. Unauthorized use is illegal.</p>
+            <p>AutoCON v1.0.0 | Created by caleb Drawhorn</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,798 @@
+/* AutoCON - Candy Pastel Glossy Color Scheme */
+/* Created by: caleb Drawhorn */
+
+:root {
+    /* Candy Pastel Palette */
+    --pastel-pink: #FFB3BA;
+    --pastel-blue: #BAE1FF;
+    --pastel-green: #B3F7CA;
+    --pastel-yellow: #FFFFBA;
+    --pastel-purple: #E8BAFF;
+    --pastel-orange: #FFD1BA;
+    --pastel-mint: #B3FFE8;
+    --pastel-lavender: #D4BAFF;
+    
+    /* Glossy Colors */
+    --glossy-pink: linear-gradient(135deg, #FFB3BA 0%, #FF9BA6 50%, #FF808C 100%);
+    --glossy-blue: linear-gradient(135deg, #BAE1FF 0%, #9FD4FF 50%, #84C7FF 100%);
+    --glossy-green: linear-gradient(135deg, #B3F7CA 0%, #9FF4B8 50%, #8BF1A6 100%);
+    --glossy-yellow: linear-gradient(135deg, #FFFFBA 0%, #FFF99A 50%, #FFF37A 100%);
+    --glossy-purple: linear-gradient(135deg, #E8BAFF 0%, #D4A4FF 50%, #C08EFF 100%);
+    --glossy-orange: linear-gradient(135deg, #FFD1BA 0%, #FFB89A 50%, #FF9F7A 100%);
+    
+    /* UI Colors */
+    --bg-primary: #F8F6FF;
+    --bg-secondary: #FFFFFF;
+    --text-primary: #4A4063;
+    --text-secondary: #6B5B7A;
+    --text-muted: #9B8AA6;
+    --border-color: rgba(186, 225, 255, 0.6);
+    --shadow-color: rgba(106, 90, 122, 0.15);
+    
+    /* Status Colors */
+    --status-idle: #9B8AA6;
+    --status-scanning: #BAE1FF;
+    --status-warning: #FFD1BA;
+    --status-danger: #FFB3BA;
+    --status-success: #B3F7CA;
+    
+    /* Vulnerability Colors */
+    --vuln-critical: #FF6B6B;
+    --vuln-high: #FF8E53;
+    --vuln-medium: #FFD93D;
+    --vuln-low: #6BCB77;
+    --vuln-info: #4D96FF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #F8F6FF 0%, #E8E4F8 50%, #D4E8F8 100%);
+    min-height: 100vh;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.app-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Glass Panel Effect */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 
+        0 8px 32px var(--shadow-color),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 0 0 1px rgba(186, 225, 255, 0.3);
+    padding: 24px;
+    transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 12px 40px var(--shadow-color),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 0 0 1px rgba(186, 225, 255, 0.5);
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: var(--glossy-pink);
+    border-radius: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 32px rgba(255, 179, 186, 0.4);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.logo h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #4A4063 0%, #6B5B7A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.author {
+    color: var(--text-primary);
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Input Section */
+.input-section h2 {
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    font-size: 1.4rem;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.input-group input[type="text"] {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    font-size: 1.1rem;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.input-group input[type="text"]:focus {
+    border-color: var(--pastel-blue);
+    box-shadow: 0 0 0 4px rgba(186, 225, 255, 0.4);
+}
+
+/* Options Grid */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.option-item:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-1px);
+}
+
+.option-item input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.option-item input[type="checkbox"]:checked + .checkmark {
+    background: var(--glossy-green);
+    border-color: #8BF1A6;
+}
+
+.option-item input[type="checkbox"]:checked + .checkmark::after {
+    content: '✓';
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Scan Button */
+.scan-button {
+    width: 100%;
+    padding: 18px 32px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    background: var(--glossy-purple);
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(232, 186, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.scan-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(232, 186, 255, 0.5);
+}
+
+.scan-button:active {
+    transform: translateY(-1px);
+}
+
+.scan-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.button-icon {
+    font-size: 1.4rem;
+}
+
+/* Status Bar */
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-label {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.status-value {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.status-value.idle {
+    background: rgba(155, 138, 166, 0.2);
+    color: var(--status-idle);
+}
+
+.status-value.scanning {
+    background: var(--glossy-blue);
+    color: #5A9FD4;
+    animation: pulse 1.5s infinite;
+}
+
+.status-value.complete {
+    background: var(--glossy-green);
+    color: #3CB371;
+}
+
+.status-value.error {
+    background: rgba(255, 107, 107, 0.2);
+    color: var(--vuln-critical);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* Progress Bar */
+.progress-container {
+    width: 200px;
+    height: 12px;
+    background: rgba(186, 225, 255, 0.3);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--glossy-blue);
+    border-radius: 6px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-weight: 600;
+    color: var(--text-secondary);
+    min-width: 45px;
+}
+
+/* Vulnerability Count */
+.vuln-count {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--vuln-critical);
+    text-shadow: 0 2px 4px rgba(255, 107, 107, 0.3);
+}
+
+/* Results Grid */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.result-panel {
+    min-height: 200px;
+}
+
+.result-panel h3 {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(186, 225, 255, 0.3);
+    font-size: 1.1rem;
+}
+
+.os-panel h3 { color: #5A9FD4; }
+.tech-panel h3 { color: #9B59B6; }
+.ports-panel h3 { color: #E67E22; }
+.files-panel h3 { color: #27AE60; }
+
+.info-content {
+    font-size: 0.95rem;
+}
+
+.info-placeholder {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 40px 20px;
+    font-style: italic;
+}
+
+.placeholder-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Info Items */
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateX(4px);
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.info-value {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Port Items */
+.port-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.port-number {
+    font-weight: 700;
+    color: var(--pastel-blue);
+    min-width: 60px;
+}
+
+.port-service {
+    flex: 1;
+    color: var(--text-secondary);
+}
+
+.port-status {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.port-status.open {
+    background: var(--glossy-green);
+    color: #27AE60;
+}
+
+/* Vulnerability Feed */
+.vuln-feed-section h3 {
+    color: var(--vuln-critical);
+    margin-bottom: 16px;
+}
+
+.vuln-feed {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.vuln-placeholder {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+}
+
+.vuln-placeholder .placeholder-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+/* Vulnerability Card */
+.vuln-card {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    border-left: 4px solid;
+    animation: slideIn 0.4s ease;
+    transition: all 0.3s ease;
+}
+
+.vuln-card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.vuln-card.critical {
+    border-left-color: var(--vuln-critical);
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 255, 255, 0.7) 100%);
+}
+
+.vuln-card.high {
+    border-left-color: var(--vuln-high);
+    background: linear-gradient(135deg, rgba(255, 142, 83, 0.1) 0%, rgba(255, 255, 255, 0.7) 100%);
+}
+
+.vuln-card.medium {
+    border-left-color: var(--vuln-medium);
+    background: linear-gradient(135deg, rgba(255, 217, 61, 0.1) 0%, rgba(255, 255, 255, 0.7) 100%);
+}
+
+.vuln-card.low {
+    border-left-color: var(--vuln-low);
+    background: linear-gradient(135deg, rgba(107, 203, 119, 0.1) 0%, rgba(255, 255, 255, 0.7) 100%);
+}
+
+.vuln-card.info {
+    border-left-color: var(--vuln-info);
+    background: linear-gradient(135deg, rgba(77, 150, 255, 0.1) 0%, rgba(255, 255, 255, 0.7) 100%);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.vuln-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.vuln-title {
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vuln-severity {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.severity-critical {
+    background: var(--vuln-critical);
+    color: white;
+}
+
+.severity-high {
+    background: var(--vuln-high);
+    color: white;
+}
+
+.severity-medium {
+    background: var(--vuln-medium);
+    color: #333;
+}
+
+.severity-low {
+    background: var(--vuln-low);
+    color: white;
+}
+
+.severity-info {
+    background: var(--vuln-info);
+    color: white;
+}
+
+.vuln-description {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.vuln-location {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: rgba(0,0,0,0.05);
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.vuln-timestamp {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+/* Findings Section */
+.findings-section h3 {
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+.findings-container {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.findings-placeholder {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+}
+
+.finding-item {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(186, 225, 255, 0.3);
+}
+
+.finding-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.finding-type {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.finding-confidence {
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.confidence-high {
+    background: var(--glossy-green);
+    color: #27AE60;
+}
+
+.confidence-medium {
+    background: var(--glossy-yellow);
+    color: #D4A32A;
+}
+
+.confidence-low {
+    background: rgba(155, 138, 166, 0.2);
+    color: var(--status-idle);
+}
+
+.finding-details {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 24px;
+    margin-top: 24px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.footer p {
+    margin-bottom: 8px;
+}
+
+.footer strong {
+    color: var(--vuln-critical);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(186, 225, 255, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--pastel-blue);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--pastel-purple);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+    
+    .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .status-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .progress-container {
+        width: 100%;
+    }
+}
+
+/* Loading Animation */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Toast Notifications */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.toast {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 32px var(--shadow-color);
+    animation: toastIn 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toast.success {
+    border-left: 4px solid var(--vuln-low);
+}
+
+.toast.error {
+    border-left: 4px solid var(--vuln-critical);
+}
+
+.toast.warning {
+    border-left: 4px solid var(--vuln-high);
+}
+
+.toast.info {
+    border-left: 4px solid var(--vuln-info);
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
